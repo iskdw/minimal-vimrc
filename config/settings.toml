@@ -1,0 +1,35 @@
+# Reference values mirrored by .vimrc and tests.
+[editor]
+line_numbers = true
+relative_numbers = false
+shift_width = 4
+tab_stop = 4
+soft_tab_stop = 4
+expand_tabs = true
+auto_indent = true
+smart_indent = true
+search_highlight = true
+incremental_search = true
+ignore_case = true
+smart_case = true
+scroll_off = 5
+history_size = 200
+color_column = 88
+
+[display]
+show_command = true
+show_mode = true
+ruler = true
+cursor_line = true
+line_break = true
+list_invisibles = true
+
+[install]
+dry_run_flag = "--dry-run"
+backup_suffix = ".bak"
+target_name = ".vimrc"
+
+[files]
+source = ".vimrc"
+settings = "config/settings.toml"
+checker = "tests/check.sh"
