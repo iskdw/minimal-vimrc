@@ -50,4 +50,11 @@ DRY_FILE="$TMP_DIR/dry-run.vimrc"
 HOME="$TMP_DIR" ./install.sh --dry-run --target "$DRY_FILE" >/dev/null
 [ ! -e "$DRY_FILE" ] || fail "dry run wrote the target file"
 
+printf 'old config\n' > "$TMP_DIR/.vimrc"
+HOME="$TMP_DIR" ./install.sh --target "$TMP_DIR/.vimrc" >/dev/null
+if ! find "$TMP_DIR" -maxdepth 1 -name '.vimrc.bak.*' -print -quit | grep -q .; then
+  fail "backup was not created"
+fi
+cmp -s .vimrc "$TMP_DIR/.vimrc" || fail "installer did not replace old config"
+
 printf 'all checks passed\n'
